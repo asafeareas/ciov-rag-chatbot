@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/ciov-icon.jpg" alt="Centro Integrado de Oncologia Vitalis (CIOV)" width="128" />
+</p>
+
 # CIOV RAG Chatbot — Centro Integrado de Oncologia Vitalis
 
 Assistente inteligente baseado em **RAG (Retrieval-Augmented Generation)** desenvolvido para responder dúvidas de pacientes e familiares sobre o **Centro Integrado de Oncologia Vitalis (CIOV)** com base exclusivamente em sua documentação institucional, sempre retornando as fontes consultadas.
@@ -33,6 +37,8 @@ ciov-rag-chatbot/
 │   ├── rag.py           # Busca vetorial e cadeia RAG no LangChain com citação de fontes
 │   ├── schemas.py       # Contratos Pydantic (requests/responses)
 │   └── main.py          # Endpoints FastAPI (/health, /ingest, /ask)
+├── assets/
+│   └── ciov-icon.jpg    # Ícone institucional do projeto CIOV
 ├── docs/                # Base de conhecimento institucional do CIOV (5 arquivos .md)
 ├── tests/               # Testes automatizados (ingestão, cadeia RAG e API)
 ├── .env.example
