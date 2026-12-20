@@ -4,7 +4,7 @@ from pydantic import BaseModel, Field
 class HealthResponse(BaseModel):
     status: str = Field(..., examples=["ok"])
     service: str = Field(..., examples=["CIOV RAG Chatbot API"])
-    model: str = Field(..., examples=["gemini-2.5-flash"])
+    model: str = Field(..., examples=["gemini-3.5-flash-lite"])
 
 
 class IngestResponse(BaseModel):
