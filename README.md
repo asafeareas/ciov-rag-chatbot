@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/ciov-icon.jpg" alt="Centro Integrado de Oncologia Vitalis (CIOV)" width="128" />
+  <img src="assets/ciov-icon.png" alt="Centro Integrado de Oncologia Vitalis (CIOV)" width="128" />
 </p>
 
 # CIOV RAG Chatbot — Centro Integrado de Oncologia Vitalis
@@ -38,7 +38,7 @@ ciov-rag-chatbot/
 │   ├── schemas.py       # Contratos Pydantic (requests/responses)
 │   └── main.py          # Endpoints FastAPI (/health, /ingest, /ask)
 ├── assets/
-│   └── ciov-icon.jpg    # Ícone institucional do projeto CIOV
+│   └── ciov-icon.png    # Ícone institucional do projeto CIOV (PNG transparente)
 ├── docs/                # Base de conhecimento institucional do CIOV (5 arquivos .md)
 ├── tests/               # Testes automatizados (ingestão, cadeia RAG e API)
 ├── .env.example
