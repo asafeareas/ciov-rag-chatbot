@@ -10,7 +10,7 @@ Assistente inteligente baseado em **RAG (Retrieval-Augmented Generation)** desen
 
 - **API REST:** FastAPI + Pydantic v2 + Uvicorn
 - **Orquestração RAG:** LangChain (`langchain-core`, `langchain-text-splitters`, `langchain-google-genai`, `langchain-chroma`)
-- **LLM & Embeddings:** Google Gemini API (`gemini-2.5-flash` e `models/gemini-embedding-001`)
+- **LLM & Embeddings:** Google Gemini API (`gemini-3.5-flash-lite` e `models/gemini-embedding-001`)
 - **Banco Vetorial:** ChromaDB (persistência local em disco)
 - **Testes:** Pytest + FastAPI `TestClient`
 
@@ -22,7 +22,7 @@ flowchart LR
     B --> C[("ChromaDB<br/>(chroma_db/)")]
     D["POST /ask<br/>Pergunta do paciente"] --> E["Busca Semântica<br/>Top-K chunks"]
     C --> E
-    E --> F["LangChain Prompt +<br/>Gemini 2.5 Flash"]
+    E --> F["LangChain Prompt +<br/>Gemini 3.5 Flash-Lite"]
     F --> G["Resposta fundamentada<br/>+ fontes consultadas"]
 ```
 
