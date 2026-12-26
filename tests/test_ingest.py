@@ -39,9 +39,10 @@ def test_load_and_split_ciov_documents() -> None:
     assert "tratamentos.md" in sources
     assert "equipe.md" in sources
 
-    chunks = split_documents(docs, chunk_size=800, chunk_overlap=120)
+    chunks = split_documents(docs, chunk_size=1200, chunk_overlap=200)
     assert len(chunks) > len(docs)
     assert all("chunk_index" in c.metadata for c in chunks)
+    assert all(c.page_content.startswith("# ") for c in chunks)
 
 
 def test_ingest_documents_is_idempotent(tmp_path: Path) -> None:

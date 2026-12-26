@@ -23,9 +23,9 @@ class Settings(BaseSettings):
     chroma_persist_dir: str = "chroma_db"
     chroma_collection_name: str = "ciov_docs"
 
-    chunk_size: int = 800
-    chunk_overlap: int = 120
-    retrieval_top_k: int = 4
+    chunk_size: int = 1200
+    chunk_overlap: int = 200
+    retrieval_top_k: int = 6
 
     @property
     def docs_path(self) -> Path:

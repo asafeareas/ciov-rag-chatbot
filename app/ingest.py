@@ -12,6 +12,15 @@ from app.config import Settings, get_settings
 MARKDOWN_SEPARATORS = ["\n## ", "\n### ", "\n\n", "\n", " ", ""]
 
 
+def _extract_document_title(content: str, fallback: str) -> str:
+    """Extrai o título principal (# ...) do documento Markdown."""
+    for line in content.splitlines():
+        stripped = line.strip()
+        if stripped.startswith("# "):
+            return stripped[2:].strip()
+    return fallback
+
+
 def load_markdown_documents(docs_dir: Path) -> list[Document]:
     """Carrega todos os arquivos Markdown da pasta de documentos do CIOV."""
     if not docs_dir.exists() or not docs_dir.is_dir():
@@ -26,12 +35,14 @@ def load_markdown_documents(docs_dir: Path) -> list[Document]:
         content = file_path.read_text(encoding="utf-8").strip()
         if not content:
             continue
+        title = _extract_document_title(content, file_path.stem)
         documents.append(
             Document(
                 page_content=content,
                 metadata={
                     "source": file_path.name,
                     "path": f"docs/{file_path.name}",
+                    "title": title,
                 },
             )
         )
@@ -40,10 +51,10 @@ def load_markdown_documents(docs_dir: Path) -> list[Document]:
 
 def split_documents(
     documents: list[Document],
-    chunk_size: int = 800,
-    chunk_overlap: int = 120,
+    chunk_size: int = 1200,
+    chunk_overlap: int = 200,
 ) -> list[Document]:
-    """Divide os documentos em chunks preservando a estrutura de seções Markdown."""
+    """Divide os documentos em chunks preservando seções Markdown e contexto do título."""
     splitter = RecursiveCharacterTextSplitter(
         chunk_size=chunk_size,
         chunk_overlap=chunk_overlap,
@@ -52,6 +63,9 @@ def split_documents(
     chunks = splitter.split_documents(documents)
     for idx, chunk in enumerate(chunks):
         chunk.metadata["chunk_index"] = idx
+        title = chunk.metadata.get("title")
+        if title and not chunk.page_content.lstrip().startswith(f"# {title}"):
+            chunk.page_content = f"# {title}\n\n{chunk.page_content.lstrip()}"
     return chunks
 
 
